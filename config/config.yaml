@@ -1,0 +1,60 @@
+# Trading Configuration
+trading:
+  mode: "paper"  # "paper" or "live" - START WITH PAPER!
+  initial_balance: 1000.00  # Starting balance for paper trading
+  scan_interval_seconds: 300  # 5 minutes between scans
+  max_trades_per_cycle: 3  # Max trades per scan cycle
+  close_on_shutdown: false  # Close positions on exit
+  manual_confirmation: true  # Require confirmation for large trades (>$100)
+
+# Risk Management Settings
+risk_management:
+  max_position_size_pct: 2.0  # Max 2% of portfolio per trade
+  daily_loss_limit_pct: 5.0   # Stop trading after 5% daily loss
+  max_open_positions: 10      # Max concurrent positions
+  max_trades_per_day: 20      # Max trades per day
+
+# Strategy Configuration
+strategies:
+  # Arbitrage: Find YES+NO < $1.00 opportunities
+  arbitrage:
+    enabled: true
+    min_edge_pct: 1.0        # Minimum 1% profit margin
+    min_liquidity: 1000      # Minimum $1000 market liquidity
+    max_positions: 5         # Max concurrent arbitrage positions
+  
+  # Momentum: Ride trending markets
+  momentum:
+    enabled: false           # Enable after testing arbitrage
+    price_change_threshold: 0.05  # 5% price move trigger
+    volume_spike_threshold: 2.0   # 200% volume spike
+    timeframe: "1h"          # 1-hour analysis window
+    min_liquidity: 5000      # Higher liquidity requirement
+  
+  # Market Maker: Provide liquidity
+  market_maker:
+    enabled: false           # Advanced strategy, enable later
+    spread_pct: 0.01         # 1% spread target
+    min_spread: 0.005        # Minimum 0.5% spread
+    max_positions: 10
+    position_size: 5         # 5 shares per side
+
+# Notification Settings
+notifications:
+  discord:
+    enabled: false
+    webhook_url: ""  # Set in .env file
+  
+  telegram:
+    enabled: false
+    bot_token: ""    # Set in .env file
+    chat_id: ""      # Set in .env file
+
+# Database
+database:
+  url: "sqlite:///data/trades.db"
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/trading_bot.log"
